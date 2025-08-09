@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: navigationapp-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/server.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: BASE_CLIENT_URL
+        value: "*"

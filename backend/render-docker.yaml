@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: navigationapp-backend-docker
+    env: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: BASE_CLIENT_URL
+        value: "*"
+    healthCheckPath: /health
